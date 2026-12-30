@@ -26,12 +26,12 @@ var appConfig = {
 
 // src/app/app.ts
 var App = class _App {
-  static \u0275fac = function App_Factory(__ngFactoryType__) {
+  static ɵfac = function App_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _App)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _App, selectors: [["app-root"]], decls: 1, vars: 0, template: function App_Template(rf, ctx) {
+  static ɵcmp = /* @__PURE__ */ ɵɵdefineComponent({ type: _App, selectors: [["app-root"]], decls: 1, vars: 0, template: function App_Template(rf, ctx) {
     if (rf & 1) {
-      \u0275\u0275element(0, "router-outlet");
+      ɵɵelement(0, "router-outlet");
     }
   }, dependencies: [RouterOutlet], encapsulation: 2, changeDetection: 0 });
 };
@@ -47,7 +47,7 @@ var App = class _App {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(App, { className: "App", filePath: "src/app/app.ts", lineNumber: 10 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && ɵsetClassDebugInfo(App, { className: "App", filePath: "src/app/app.ts", lineNumber: 10 });
 })();
 
 // src/main.ts
