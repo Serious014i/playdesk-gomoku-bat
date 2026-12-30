@@ -1,0 +1,10 @@
+{
+  "entry": "index.html",
+  "buildCommand": null,
+  "deviceSupport": "both",
+  "mobileOrientation": "any",
+  "multiplayer": {
+    "mode": "online",
+    "endpoints": ["wss://mp.playdesk.live", "https://mp.playdesk.live"]
+  }
+}

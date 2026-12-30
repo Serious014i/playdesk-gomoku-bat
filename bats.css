@@ -1,0 +1,186 @@
+/* Gomoku Bat — Painted Sky Themes & Interactive Boy/Girl Bat Mascots */
+.xo-sky-root {
+  --sky-a: #0d1f5c; --sky-b: #1f4aa0; --sky-c: #2f6cb8;
+  --k1: #4f7fc4; --k2: #7fa6d8; --k3: #3a69b0; --k4: #93b7e0; --k5: #b8cfea; --k6: #e9cf7e;
+  --halo: #f2cf5b; --core: #f7ecc0; --moon: #efd06a;
+  --bat-body: #56528a; --bat-wing: #433f73; --bat-belly: #9592c2;
+}
+.xo-sky-root[data-theme="dusk"] {
+  --sky-a: #241b45; --sky-b: #5b3a68; --sky-c: #a8667a;
+  --k1: #7d5f9e; --k3: #6a4d88; --k5: #e8cbc6;
+  --halo: #f6c486; --core: #f8e3c4; --moon: #f5d19c;
+  --bat-body: #644b82; --bat-wing: #4f3a6b; --bat-belly: #b79dc9;
+}
+.xo-sky-root[data-theme="forest"] {
+  --sky-a: #0e2620; --sky-b: #1d4538; --sky-c: #356550;
+  --k1: #467e62; --k3: #346650; --k5: #c6e2cb;
+  --halo: #dfe78f; --core: #eef2c8; --moon: #e6eaa8;
+  --bat-body: #466664; --bat-wing: #35504f; --bat-belly: #96b8b0;
+}
+.xo-sky-root[data-theme="ocean"] {
+  --sky-a: #06243a; --sky-b: #0d4565; --sky-c: #17708e;
+  --k1: #2a7ca4; --k3: #20678c; --k5: #bfe3ee;
+  --halo: #aee9f5; --core: #e1f6fb; --moon: #d6f1f8;
+  --bat-body: #3d5d82; --bat-wing: #2e4869; --bat-belly: #8db5d4;
+}
+.xo-sky-root[data-theme="day"] {
+  --sky-a: #3b82c4; --sky-b: #68aee0; --sky-c: #a7d4f2;
+  --halo: #ffe08a; --core: #fff6d6; --moon: #ffd54f;
+}
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 55%, var(--sky-c) 100%);
+  transition: background 0.6s ease;
+}
+
+.sky-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sky-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(8, 12, 35, 0) 35%, rgba(8, 12, 35, 0.45) 100%);
+}
+
+.xo-sky-root[data-theme="day"] .sky-stars,
+.xo-sky-root[data-theme="day"] .moon-cut {
+  display: none;
+}
+
+.sky-stars circle {
+  animation: bat-twinkle 4.5s ease-in-out infinite;
+}
+.sky-stars circle:nth-child(2n) { animation-delay: -1.6s; }
+.sky-stars circle:nth-child(3n) { animation-delay: -3.1s; }
+
+@keyframes bat-twinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.bat-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bat-cave {
+  position: fixed;
+  right: 18px;
+  top: 56px;
+  width: 68px;
+  height: 42px;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.bat-cave svg { width: 100%; height: 100%; display: block; }
+.bat-cave .rock { fill: #283148; stroke: rgba(148, 163, 184, 0.25); stroke-width: 1.5; }
+.bat-cave .rock-hi { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 2; stroke-linecap: round; }
+.bat-cave .hole { fill: #070a14; }
+.bat-cave .moss { fill: #2e6b4f; opacity: 0.8; }
+
+.bat-pos {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 68px;
+  height: 68px;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+.bat-pos.girl {
+  --bat-body: #7c568f;
+  --bat-wing: #67437a;
+  --bat-belly: #c19fc9;
+}
+.bat-pos .bat-hit {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.bat-pos.dragging .bat-hit { cursor: grabbing; }
+
+.bat-tilt { width: 100%; height: 100%; transition: transform 0.18s ease-out; }
+.bat-trick { width: 100%; height: 100%; animation: bat-bob 2.5s ease-in-out infinite; }
+.bat-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 8px rgba(5, 8, 30, 0.42)); transition: transform 0.25s; }
+.bat-pos.dragging .bat-svg { transform: scale(1.12); }
+
+.bat-svg .wing { fill: var(--bat-wing); stroke: rgba(20, 16, 40, 0.4); stroke-width: 1.2; stroke-linejoin: round; }
+.bat-svg .wl { transform-origin: 50px 40px; animation: bat-flap-l 0.72s ease-in-out infinite; }
+.bat-svg .wr { transform-origin: 70px 40px; animation: bat-flap-r 0.72s ease-in-out infinite; }
+.bat-svg .ear, .bat-svg .body { fill: var(--bat-body); }
+.bat-svg .ear-in { fill: #d9a7b8; opacity: 0.75; }
+.bat-svg .belly { fill: var(--bat-belly); opacity: 0.88; }
+.bat-svg .eye { fill: #f1ede2; }
+.bat-svg .pupil { fill: #231d38; }
+.bat-svg .glint { fill: #ffffff; }
+.bat-svg .blush { fill: #e79ab0; opacity: 0.6; }
+.bat-svg .smile { fill: none; stroke: #231d38; stroke-width: 1.4; stroke-linecap: round; }
+.bat-svg .fang { fill: #f1ede2; }
+.bat-svg .tie path, .bat-svg .tie circle { fill: #f2d27a; stroke: rgba(20, 16, 40, 0.35); stroke-width: 0.6; }
+.bat-svg .bow path, .bat-svg .bow circle { fill: #ff8fb1; stroke: rgba(20, 16, 40, 0.3); stroke-width: 0.6; }
+.bat-svg .lash { fill: none; stroke: #231d38; stroke-width: 1.2; stroke-linecap: round; }
+.bat-svg .lid-fill { fill: var(--bat-body); }
+.bat-svg.blink .lid-fill { animation: bat-blink 0.34s; }
+
+.bat-trick.loop { animation: bat-loop 1.05s cubic-bezier(0.45, 0, 0.25, 1); }
+.bat-trick.spin { animation: bat-spin 0.9s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.bat-trick.loop .wl, .bat-trick.loop .wr, .bat-trick.spin .wl, .bat-trick.spin .wr { animation-duration: 0.26s; }
+
+.bat-say {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #f8fafc;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.bat-say.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+@keyframes bat-flap-l { 0%, 100% { transform: rotate(0deg) scaleY(1); } 50% { transform: rotate(-18deg) scaleY(0.7); } }
+@keyframes bat-flap-r { 0%, 100% { transform: rotate(0deg) scaleY(1); } 50% { transform: rotate(18deg) scaleY(0.7); } }
+@keyframes bat-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes bat-blink { 0%, 100% { height: 0; } 40% { height: 14px; } }
+@keyframes bat-loop {
+  0% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-90deg) translateY(-22px); }
+  50% { transform: rotate(-180deg) translateY(-30px); }
+  75% { transform: rotate(-270deg) translateY(-22px); }
+  100% { transform: rotate(-360deg) translateY(0); }
+}
+@keyframes bat-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(200deg) scale(1.16); }
+  100% { transform: rotate(360deg) scale(1); }
+}
